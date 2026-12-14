@@ -14,11 +14,16 @@ body{
 header{
     background-color: #120f1a;
     color: #f3efe9;
+    width: 100%;
 
+    
     display: flex ;
     justify-content: space-between;
 
     padding: 20px;
+
+    position: fixed;
+    z-index: 1000;
 }
 
 /* colocar em coluna */
@@ -27,6 +32,7 @@ nav{
     gap: 25px;
     align-items:center;
     margin-right: 3%;
+
 }
 
 /* arrumar os links das paginas */
@@ -127,6 +133,294 @@ nav a:hover{
     margin-left: -10%;
     margin-top: -10%;
 }
+
+/* estilo dos textos da 2 sessão e tamanhos */
+
+/* caixa pai */
+.sobre{
+    display: grid;
+    grid-template-columns: 1fr;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    margin: 5%;
+}
+
+/* titulo menor */
+.sobre h3{
+    color: #6c2bd9;
+    font-size: 14px;
+
+    padding: 1%;
+}
+
+/* titulo maior */
+.sobre h2{
+    color: #1c1826;
+    font-size: 40px;
+
+    line-height: 38px;
+    padding: 1%;
+}
+
+/* palavra desque no titulo maior */
+.sobre span{
+    color: #d7263d;
+}
+
+/* estilo, tamanho e cor do paragrafo */
+
+.sobre p{
+    color: #312e36;
+    font-size: 18px ;
+}
+
+
+/* 3 sessão  */
+
+/* caixa pai conf*/
+.habili{
+    display: grid;
+    grid-template-columns: 1fr;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* titulo maior */
+.habili h3{
+    color: #6c2bd9;
+    font-size: 14px;
+
+    padding: 1%;
+    margin-top: 3%;
+}
+
+/* conf titulo maior */
+.habili h2{
+    color: #1c1826;
+    font-size: 40px;
+}
+
+/* estilo da palavra personalizada */
+
+.habili span{
+    color: #d7263d;
+}
+
+/* confi caixa pai skills e soft skilss  */
+.caixa-princi{
+    display: flex ;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+    gap:25%;
+    margin-bottom: 40px;
+}
+
+/* config da caixa de skills */
+
+/* caixa pai conf */
+.Skills{
+    margin: 2%;
+    text-align: center;
+}
+
+/* titulo principal */
+.Skills h3{
+    color: #6c2bd9;
+    padding:2px;
+
+    font-size: 40px;
+}
+
+/* paragrafo */
+.Skills p{
+    color: #312e36;
+    line-height: 25px;
+
+    font-size: 20px;
+}
+
+
+/* config da caixa de skills */
+
+/* caixa pai conf */
+.Skills-soft{
+    text-align: center;
+    margin: 2%;
+}
+
+/* titulo principal */
+.Skills-soft h3{
+    color: #6c2bd9;
+    padding:2px;
+
+    font-size: 40px;
+}
+
+/* paragrafo */
+.Skills-soft p{
+    color: #312e36;
+    line-height: 30px;
+
+    font-size: 20px;
+}
+
+/* config de  sessão tecnologias */
+
+/* Centraliza o título "Tecnologias em desenvolvimento" */
+.tecnologs {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 1%;
+    margin-top: 3%;
+}
+
+.tecnologs span {
+    color: #d7263d;
+}
+
+/* Container externo para posicionar os botões e centralizar o carrossel (caixa pai) e segura os botões laterais e centraliza o carrossel*/
+.carrossel-tecnologias{
+    position: relative;/* serve de referência para posicionar os botões com absolute */
+    display: flex;
+    
+
+    align-items: center;
+    max-width: 760px;     /*  máximo que pode chegar  */
+    width: calc(100% - 48px);
+    margin: 24px auto 56px;
+    padding: 0 52px ;
+}
+
+
+/* Trilho do carrossel recebe os cards */
+
+.tecnologias{
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-start;/* serve para que todos os cards fiquem colados no inicio do lado esquerdo */
+
+    gap: 24px;
+    width: 100%;
+    padding: 28px 20px;
+    background-color: #211a2c;
+    border-radius: 12px;
+
+    /* Permite deslizar e encaixar os cards */
+
+    overflow-x: auto;  /* controla oq acontece quando os conteudos internos utrapassam a caixa */
+    scroll-behavior: smooth; /* serve para que a rolagem (esquerda pra direita) acontece de forma suave  aanima, para não acontecer só um corte seco sem vidq*/
+    scroll-snap-type: x mandatory; /* serve como imã para quando o usuria soltar não fique cortando a imagem ali*/
+    scrollbar-width: none; /* escode a baixa de rolagem que fica em baixo da caixa */
+}   
+
+.tecnologias::-webkit-scrollbar{
+    display: none;  /* escode a baixa de rolagem nas demais paginas de navegação (chrome, safari e tec) */
+}
+
+/* config dos cards dentro do carrosel */
+
+.tecnogia{
+    flex:  0 0 150px; /* não encolhe ou estica além dos 180px */
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap:12px;
+    transition:  transform 0.25s ease;
+}
+
+/* config efeito  */
+.tecnogia:hover{
+    transform: translateY(-6px);
+}
+
+/* congi imagens dos cards */
+.tecnogia img{
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* conf da conft do paragrafo */
+.tecnogia p {
+    color: #f3efe9;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* config Botões de anterior e próximo dos cards */
+
+.carrossel-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #d7263d;
+    color: #f3efe9;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+    
+
+    display: flex;             /* centraliza o símbolo < ou > dentro do círculo */
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+/* efeito do botão */
+.carrossel-btn:hover {
+    background-color: #b81d30;
+}
+
+/* conf fo botão de passar para o anterior */
+.carrossel-btn.prev {
+    left: 4px;
+}
+
+/* conf fo botão de passar para o para o próximo */
+.carrossel-btn.next {
+    right: 4px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*media query para tablets para a tela se comportar sobre tablets*/
 @media (max-width: 800px){

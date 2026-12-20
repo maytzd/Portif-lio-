@@ -11,7 +11,7 @@
 
 <body>
     <header>
-        <h3>PORTIFÓLIO</h3>
+        <h3>Portfólio</h3>
         <nav>
             <a href="sobre">Sobre</a>
             <a href="Habilidades">Habilidades</a>
@@ -192,7 +192,7 @@
 
                 <!-- CAIXA FILHA 1 -->
                 <div class="caixa">
-                    <img src="./imagens/js.png">
+                    <div class="caixa-thumb thumb-1">BK</div>
 
                     <h3>Mini site — inspirado no Burger King</h3>
                     <p>Página de estilo construída com CSS Grid, usando cores e tipografia da marca como exercício de
@@ -203,18 +203,40 @@
 
                 <!-- CAIXA FILHA 2 -->
                 <div class="caixa">
-                    <img src="./imagens/js.png">
+                    <div class="caixa-thumb thumb-2">Portfólio</div>
 
                     <h3>Portfólio pessoal</h3>
-                    <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria.
-                    </p>
+                    <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria. </p>
                     <p class="tecnolo-projetos">HTML CSS</p>
                     <a href="" class="git-projetc">Ver no GitHub →</a>
                 </div>
 
                 <!-- CAIXA FILHA 3 -->
                 <div class="caixa">
-                    <img src="./imagens/js.png">
+                    <div class="caixa-thumb thumb-3">Calculadora</div>
+
+                    <h3>Calculadora com estilo do homem-aranha</h3>
+                    <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria.
+                    </p>
+                    <p class="tecnolo-projetos">HTML CSS</p>
+                    <a href="" class="git-projetc">Ver no GitHub →</a>
+                </div>
+
+                <!-- CAIXA FILHA 4 -->
+                <div class="caixa">
+                    <div class="caixa-thumb thumb-4">DOCES FINOS G</div>
+
+                    <h3>DOCES FIGOS G</h3>
+                    <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria.
+                    </p>
+                    <p class="tecnolo-projetos">HTML CSS</p>
+                    <a href="" class="git-projetc">Ver no GitHub →</a>
+                </div>
+
+
+                <!-- CAIXA FILHA 5 -->
+                <div class="caixa futuro-project">
+                    <div class="caixa-thumb thumb-5">+</div>
 
                     <h3>Próximo projeto</h3>
                     <p>Reservado para o próximo módulo do curso — provavelmente já com JavaScript.</p>
@@ -227,41 +249,45 @@
 
         <!--                      SESSÃO PARA CONTATOS -->
         <section id="contatos">
-            <h3>Contato</h3>
-            <h1>Vamos <span class="contatos-destaque">conversar</span>?</h1>
+            <div class="conf-letras">
+                <h3>Contato</h3>
+                <h1>Vamos <span class="contatos-destaque">conversar</span>?</h1>
 
-            <p>Estou em busca de oportunidades na área de desenvolvimento ou T.I. Me chame pelo formulário ou pelas
-                redes abaixo.</p>
+                <p>Estou em busca de oportunidades na área de desenvolvimento ou T.I. Me chame pelo formulário ou pelas
+                    redes abaixo.</p>
 
-
-            <!-- INFORMAR AS REDER -->
-            <div class="redes">
-                <h2>Linkedin</h2>
-                <h2>GitHub</h2>
-                <h2>Email</h2>
+                            <!-- INFORMAR AS REDER -->
+                <div class="redes">
+                    <h2>Linkedin</h2>
+                    <h2>GitHub</h2>
+                    <h2>Email</h2>
+                </div>
             </div>
-        </section>
+
 
         <!-- FORMS PARA COLOCAR OS DADOS -->
-        <form>
-            <label for="Nome">Nome</label>
-            <input type="text" placeholder="Digite seu nome completo" required>
+            <form>
+                <label for="Nome">Nome</label>
+                <input type="text" placeholder="Digite seu nome completo" required>
 
-            <label for="E-mail">E-mail</label>
-            <input type="email" placeholder="Seuemail@exemplo.com" required>
+                <label for="E-mail">E-mail</label>
+                <input type="email" placeholder="Seuemail@exemplo.com" required>
 
-            <label for="mensagem"> Mensagem</label>
-            <textarea rows="15" cols="30" placeholder="Conte um pouco da vaga ou projeto....." required></textarea>
-            <button type="submit" class="contatos"> Enviar Mensagem</button>
-        </form>
+                <label for="mensagem"> Mensagem</label>
+                <textarea rows="5" cols="30" placeholder="Conte um pouco da vaga ou projeto....." required></textarea>
+                <button type="submit" class="contatos"> Enviar Mensagem</button>
+            </form>
+
+        </section>
     </main>
 
     <!-- PARA FINALIZAR O FINAL/RODAPÉ -->
     <footer>
-
+        <h3> © 2026 Mayara Costa. Feito com HTML, CSS E JAVASCRIPT do zero. </h3>
     </footer>
 
     <script>
+        //conf do carrosel
         const trilho = document.getElementById("carrossel-tech");
         const btnPrev = document.querySelector(".carrossel-btn.prev");
         const btnNext = document.querySelector(".carrossel-btn.next");
@@ -311,6 +337,7 @@
 
         btnNext.addEventListener("click", () => mover(1));
         btnPrev.addEventListener("click", () => mover(-1));
+
 
     </script>
 </body>

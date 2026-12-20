@@ -51,7 +51,6 @@ nav{
     gap: 25px;
     align-items:center;
     margin-right: 3%;
-
 }
 
 /* arrumar os links das paginas */
@@ -61,7 +60,6 @@ nav a{
 }
 
 /* estilo somente na cor da caixa de contatos do header */
-
 .contat{
     background-color: #d7263d;
 
@@ -73,7 +71,6 @@ nav a{
 }
 
 /* transiçao da caixas*/
-
 nav a:hover{
     color: red;
 }
@@ -81,12 +78,10 @@ nav a:hover{
 .contat:hover{
    color: #f3efe9;
    background-color: #b81d30;	
-
 }
 
 
 /* primeira sessão  medidas e tamanhos de letras*/
-
 .inicio{
     text-align: left;
 
@@ -125,6 +120,7 @@ nav a:hover{
     gap: 10px;
     margin-top: 18px;
 }
+
 /* confirações de cor/estilo dos botões de inicio  */
 .bt-1{
     background-color: #d7263d;
@@ -321,7 +317,6 @@ nav a:hover{
     font-size: 20px;
 }
 
-
 /* CARROSELLLLLLLLLL */
 /* config de  sessão tecnologias */
 
@@ -360,7 +355,6 @@ nav a:hover{
     position: relative;/* serve de referência para posicionar os botões com absolute */
     display: flex;
     
-
     align-items: center;
     max-width: 640PX;     /*  máximo que pode chegar  */
     width: calc(100% - 48px);
@@ -371,7 +365,6 @@ nav a:hover{
 
 
 /* Trilho do carrossel recebe os cards */
-
 .tecnologias {
     display: flex;
     width: 100%;
@@ -388,7 +381,6 @@ nav a:hover{
 }
 
 /* config dos cards dentro do carrosel */
-
 .tecnogia{
     flex: 0 0 100%;
     min-width: 0;
@@ -399,8 +391,6 @@ nav a:hover{
     gap: 20px;
     padding: 40px 24px;
 }
-
-
 
 /* congi imagens dos cards */
 .tecnogia img{
@@ -438,7 +428,6 @@ nav a:hover{
     cursor: pointer;
     z-index: 5;
     box-shadow: 0 6px 14px rgba(215, 38, 61, 0.35);
-    
 
     display: flex;             /* centraliza o símbolo < ou > dentro do círculo */
     align-items: center;
@@ -449,17 +438,20 @@ nav a:hover{
 /* efeito do botão */
 .carrossel-btn:hover {
     background-color: #b81d30;
-        transform: translateY(-50%) scale(1.08);
+    transform: translateY(-50%) scale(1.08);
 }
 
 /* conf fo botão de passar para o anterior */
-.carrossel-btn.prev { left: 4px; }
+.carrossel-btn.prev { 
+    left: 4px; 
+}
 
 /* conf fo botão de passar para o para o próximo */
-.carrossel-btn.next { right: 4px; }
+.carrossel-btn.next { 
+    right: 4px; 
+}
 
 /* trajetoria sessão */
-
 /* titulo principal */
 #trajetoria {
     color: #6c2bd9;
@@ -492,24 +484,19 @@ nav a:hover{
 
     text-align: center;
     background-color: #cfbee7;
-
     padding: 40px;
-
 }
 
 .Certificacao{
     display: flex;
     flex-direction: column;
     text-align: left;
-
     gap: 26px;
-
 }
 
 .Certificacao h3{
     color: #1c1826;
     letter-spacing: 0.1em;
-    
 }
 
 .Certificacao h4{
@@ -538,12 +525,11 @@ nav a:hover{
     box-shadow:  20px rgba(0, 0, 0, 0.1);
 }
 
-/* titulos projetos */
 
-
+/* SESSÃO PROJETOSSSSSSSSSSSSSSSSSSSSSSSSSSS */
 /* caixa pai dos titulos */
 #projetos{
-    background-color: #f1eaf9;
+        background-color: #FFFFFF;
     padding: 70px 0 70px;
 
     display: flex;
@@ -582,44 +568,235 @@ nav a:hover{
 
 /* caixa pai que segura os 3 projetos */
 .caixas{
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
 
-    justify-content: center;
-    text-align: center;
+    max-width: 1100px;
 
-    gap: 60px;
+    margin: 40px auto 0;
+    text-align: left;
     padding-bottom: 20px;
 }
 
-/* caixas individuais de cada proejto */
+/* caixas individuais de cada proejto(cards) */
 
 .caixa{
-    width: 60%;
+    background-color: #FFFFFF;
+    border: 1px solid #d9c6f5;
+    border-radius: 12px;
+    padding: 24px;
+    gap: 10px;
 
+    box-shadow: 0 6px 18px rgba(18, 15, 26, 0.06);
 
-    border: 20px;
-
-    max-width: 20%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.caixa img{
-    object-fit: cover;
-    width: 100%;
-    height: 200px;
+/* efeito das caixas individuais  */
+.caixa:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(18, 15, 26, 0.12);
+}
+
+/* titulos das cards */
+.caixa h3{
+    color: #1c1826;
+    font-size: 18px;
+    letter-spacing: 0;
+    padding: 0;
+}
+
+/* textos menores das cards */
+.caixa p{
+    font-size: 16px;
+    color: #5c5566;
+}
+
+/* config da caixa com os nomes coloridos acima das informações do projeto */
+.caixa-thumb{
+    height: 130px;
+    display: flex;
+
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+
+    /* font do texto */
+    font-family: 'Sora', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f3efe9;
+}
+
+/* efeitos de fundo utilizados */
+.futuro-project{
+    opacity: 0.75; /*  diminue a opacidade, para quando tiver um novo projeto ele fique inteiro  */ 
+}
+
+/* cores de fundo dos nomes projetos */
+
+/* caixa filha 1 */
+.thumb-1{ 
+    background: linear-gradient(135deg, #d7263d, #f2b705); 
+}
+
+/* caixa filha 2 */
+.thumb-2{ 
+    background: linear-gradient(135deg, #6c2bd9, #d7263d); 
+}
+
+/* caixa filha 3 */
+.thumb-3{ 
+    background: linear-gradient(135deg, #3d3550, #6c2bd9); 
+}
+
+/* caixa filha 4 */
+.thumb-4{ 
+    background: linear-gradient(135deg, #f24798, #77554c); 
+}
+
+/* caixa filha 4 */
+.thumb-5{ 
+    background: linear-gradient(135deg, #f24747, #594c77); 
+}
+
+/* sessão de contatosss */
+
+/* SESSÃO PROJETOSSSSSSSSSSSSSSSSSSSSSSSSSSS */
+/* caixa pai dos titulos */
+#contatos{
+    background-color: #f1eaf9;
+    padding: 100px 100px 100px;
+
+    display: flex;
+    flex-direction: row;
+
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* caixa pai alinhar um ao lado do outro */
+.conf-letras{
+    justify-content: center;
+    text-align: center;
+    align-items: center;
 }
 
 
+/* titulos principal roxo */
+.conf-letras h3{
+    color: #6c2bd9;
+    font-size: 19px;
+    letter-spacing: 0.1em;
+    text-align: left;
+}
+
+/* titulo secundario */
+.conf-letras  h1{
+    color: #1c1826;  
+    font-size: 40px;
+    padding-bottom: 20px;
+    text-align: left;
+}
+
+/* palavra de destaque */
+.conf-letras span{
+    color: #d7263d;
+
+}
+
+/* letras menores */
+.conf-letras  p{
+    font-size:18px;
+    max-width: 86%;
+    text-align: left;
+    color: #5c5566;
+    padding-bottom: 20px;
+}
+
+/* conf das redes sociais */
+.redes{
+    display: flex;
+    flex-direction: row;
+
+    text-align: center;
+    align-items: center;
+    gap: 22px;
+}
+
+.redes h2{
+    text-decoration: underline; /* colocar a marcação em baixo da palvra */
+    text-underline-offset: 10px; /* dar espaço entrer a linha e a palvra */
+    text-decoration-color: #6c2bd9;  /* colocar a cor na linha */
+    text-decoration-thickness: 3px;  /* espesura da linha */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+}
+/* efeitos ao passar o mouse nas redes sociais  */
+.redes h2:hover{
+    text-decoration-color: #d7263d;  /* colocar a cor na linha */
+    color: #d7263d;
+    transform: translateY(-3px);
+}
+
+/* CONFIG DO FORMULÁRIO  */
+
+form{
+    display: flex;
+    flex-direction: column;
+
+    align-items: left;
+    text-align: left;
+    justify-content: left;
+
+    width: 76%;
+}
+
+input,
+textarea{
+    margin-bottom: 10px;
+    padding: 10px 20px 10px;
 
 
+    border-radius: 10px;
+    border: none;
+}
 
+label{
+    margin-top: 10px;
+}
 
+button{
+    width: 40%;
 
+    border-radius: 8px;
+    background-color: #d7263d;
+    color: #FFFFFF;
+    font-size: 20px;
+    border: none;
 
+    padding: 10px 20px 10px;
+    margin-top: 20px;
+}
 
+/* finalização do site */
+footer{
+    background-color: #312e36;
+    height: 100px;
 
+    display: flex;
+    flex-direction: column;
 
-
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+}
 
 
 

@@ -894,10 +894,28 @@ footer{
         font-size: 32px;
     }
 
-    .caixa-princi{
+   .caixas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 16px 20px;
+    }
+
+    #contatos {
         flex-direction: column;
-        align-items: center;
-        gap: 10px;
+        align-items: stretch;
+        padding: 48px 24px 72px;
+        gap: 32px;
+    }
+
+    .conf-letras p {
+        max-width: 100%;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    form button {
+        width: 100%;
     }
 }
 
@@ -928,10 +946,28 @@ footer{
         font-size: 26px;
     }
 
-    .caixas{
-        display: grid;
-        grid-column: 1fr;
+    .caixas {
+        grid-template-columns: 1fr;
+        padding: 0 14px 20px;
     }
+
+    #contatos {
+        padding: 40px 16px 64px;
+    }
+
+    .redes {
+        flex-wrap: wrap;
+        gap: 14px 20px;
+    }
+
+    .carrossel-tecnologias {
+        padding: 0 44px;
+    }
+
+    .tecnogia p {
+        font-size: 24px;
+    }
+
 }
 
 

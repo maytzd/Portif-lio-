@@ -902,19 +902,30 @@ footer{
     #contatos {
         flex-direction: column;
         align-items: stretch;
-        padding: 48px 24px 72px;
-        gap: 32px;
+        padding: 48px 20px 64px;
+        gap: 28px;
     }
 
+    .conf-letras,
+    .conf-letras h1,
+    .conf-letras h3,
     .conf-letras p {
+        text-align: left;
         max-width: 100%;
     }
 
-    form {
-        width: 100%;
+    .redes {
+        flex-wrap: wrap;
+        gap: 12px 20px;
     }
 
-    form button {
+    .redes h2 {
+        font-size: 20px;
+    }
+
+    form,
+    #form-contato,
+    #form-contato button {
         width: 100%;
     }
 }
@@ -946,10 +957,38 @@ footer{
         font-size: 26px;
     }
 
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    #contatos,
+    .conf-letras,
+    form,
+    input,
+    textarea {
+    min-width: 0;
+    max-width: 100%;
+    }
+
+    input,
+    textarea {
+    width: 100%;
+    }
+
     .caixas {
         grid-template-columns: 1fr;
         padding: 0 14px 20px;
     }
+
+    footer {
+    height: auto;
+    min-height: 100px;
+    padding: 24px 16px;
+    text-align: center;
+    }
+
 
     #contatos {
         padding: 40px 16px 64px;

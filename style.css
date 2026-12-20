@@ -1,3 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap'); /* sora  */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');/* inter  */
+
 /* reset basic */
 
 *{
@@ -331,7 +335,7 @@ nav a:hover{
 }
 
 #colorshabi p {
-    background: linear-gradient(135deg, #d7263d, #f2b705); 
+    background: linear-gradient(135deg, #b95809, #f20505); 
     color: #FFFFFF;
 
     font-family: 'Sora', sans-serif;
@@ -955,14 +959,16 @@ footer{
 .spinner {
     width: 44px;
     height: 44px;
-    border: 4px solid rgba(255, 255, 255, 0.25);
+    border: 8px solid rgba(255, 255, 255, 0.25);
     border-top-color: #d7263d;
     border-radius: 50%;
     animation: girar 0.8s linear infinite;
 }
 
 @keyframes girar {
-    to { transform: rotate(360deg); }
+    to {
+          transform: rotate(360deg);   /*pega o id de cada ação colocado no html, esse por exemplo o carregamento */
+        }
 }
 
 .modal-card {

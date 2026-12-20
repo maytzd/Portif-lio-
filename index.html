@@ -266,13 +266,13 @@
         <!-- FORMS PARA COLOCAR OS DADOS -->
             <form id="form-contato">
                 <label for="Nome">Nome</label>
-                <input type="text" placeholder="Digite seu nome completo" required>
+                <input type="text" id="nome" name="nome"  placeholder="Digite seu nome completo" required>
 
                 <label for="E-mail">E-mail</label>
-                <input type="email" placeholder="Seuemail@exemplo.com" required>
+                <input id="email" name="email" type="email" placeholder="Seuemail@exemplo.com" required>
 
                 <label for="mensagem"> Mensagem</label>
-                <textarea rows="5" cols="30" placeholder="Conte um pouco da vaga ou projeto....." required></textarea>
+                <textarea  id="mensagem" name="mensagem" rows="5" cols="30" placeholder="Conte um pouco da vaga ou projeto....." required></textarea>
                 <button type="submit" class="contatos"> Enviar Mensagem</button>
             </form>
 
@@ -353,30 +353,48 @@
 
 
         // CONF SOBRE O OVERLAY DE CARREGAMENTO E O POP-UP
-        const form = document.getElementById("form-contato");
-        const loadingOverlay = document.getElementById("loading-overlay");
-        const modalSucesso = document.getElementById("modal-sucesso");
-        const btnFecharModal = document.getElementById("fechar-modal");
 
-        form.addEventListener("submit", async (event) => {
+        const form = document.getElementById("form-contato"); // busca o id colocado no html do formulario 
+        const loadingOverlay = document.getElementById("loading-overlay");  // pega o id de cada ação colocado no html, esse por exemplo o carregamento
+        const modalSucesso = document.getElementById("modal-sucesso"); // pega o id de cada ação colocado no html, esse por exemplo confirma que a mensagem foi enviada
+        const btnFecharModal = document.getElementById("fechar-modal"); // esse é o botão de fechar o pop-up de mensagem enviada
+        const textoModal = document.querySelector("#modal-sucesso p");
+
+        form.addEventListener("submit", async (event) => { // registra o evento de apertar o botão subimit ou enter do fomulário,  o async serve para informar que espera a ação terminar sem travar a leta
             event.preventDefault(); // Evita recarregar a página
 
-            loadingOverlay.hidden = false;
+            loadingOverlay.hidden = false;  // faz com que a tela de carregamento apareceça em vez de ficar invisivel.
+
+            const dados = new FormData(form);  // lê todos os campos preenchidos dentro do form (nome, email, detalhes e etc) e deixa tudo pronto e junto par ao envio
+            const nomeDigitado = dados.get("nome")?.toString().trim() || ""; // pega o nome digitado e limpa espaços extras
 
             try {
                 // Simulação de envio (substitua pelo fetch real quando conectar um serviço)
-                await new Promise((resolve) => setTimeout(resolve, 1500));
+                const resposta = await fetch("https://formspree.io/f/mljnperr", {  // faz o pedido  ao forms com os dados
+                    method: "POST",  // informa que os novos dados estão sendo enviados
+                    body: dados, // coloca todas as informações formdata dentro do corpo para o envio
+                    headers: { Accept: "application/json" } // após preenchido e enviado pede para o formspree responder em formato de json em vez de direcionar para uma página própria 
+                }); // o await serve par a pausar (recarregar) até que o servidor(o formspree) responda, mantendo a tela ligada.
 
-                form.reset();
-                modalSucesso.hidden = false;
-            } catch (erro) {
-                alert("Não foi possível enviar sua mensagem. Tente novamente.");
+                if (!resposta.ok) { //  quando não tem sucesso de comunição da formspree junto aos dados(formdata) enviado
+                    throw new Error("Falha no envio");
+                }
+
+                // Personaliza o texto do pop-up com o nome da pessoa (usando textContent por segurança)
+                textoModal.textContent = nomeDigitado
+                    ? `Obrigada, ${nomeDigitado}! \nRecebi sua mensagem e logo entro em contato para conversarmos melhor e entender mais sobre o seu projeto ou oportunidade.`
+                    : "Obrigada pelo contato! Logo vou retornar para conversarmos melhor e entender mais sobre o seu projeto ou oportunidade.";
+
+                form.reset(); // ele apaga todas as informações coladas, caso o formaulario tenha sido preenchido da forma correta e finalizado.
+                modalSucesso.hidden = false; // e assim exibe a mensagem de confirmação do envio da mensagem, já que foi preenchido da forma correta.
+            } catch (erro) { // caso tenha dado erro ou enviado;preechido errado
+                alert("Não foi possível enviar sua mensagem. Tente novamente."); 
             } finally {
-                loadingOverlay.hidden = true;
+                loadingOverlay.hidden = true; // garante que a tela de carregamento suma asism que o processo for finalizado, evitando que o usuario fique preso
             }
         });
 
-        btnFecharModal.addEventListener("click", () => {
+        btnFecharModal.addEventListener("click", () => { //quando usuario clicar no fechar, informa para que o pop-up suma
             modalSucesso.hidden = true;
         });
 

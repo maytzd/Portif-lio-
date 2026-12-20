@@ -850,11 +850,6 @@ footer{
 
 
 
-
-
-
-
-
 /* tablets */
 @media (max-width: 800px){
     html{ scroll-padding-top: 120px; }
@@ -931,6 +926,11 @@ footer{
 
     .sobre h2, .habili h2, .tecnologs h2{
         font-size: 26px;
+    }
+
+    .caixas{
+        display: grid;
+        grid-column: 1fr;
     }
 }
 

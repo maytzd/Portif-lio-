@@ -1005,8 +1005,14 @@ footer{
     width: 100%;
     }
 
-    .caixa-princi{
-        flex-direction: column;
+    .caixa-princi {
+        gap: 24px;
+        padding: 0 16px;
+    }
+
+    .caixa-princi p {
+        margin: 8px 0;
+        width: 100%;
     }
 
     .caixas {
@@ -1038,6 +1044,22 @@ footer{
     .tecnogia p {
         font-size: 24px;
     }
+
+    #form-contato button {
+        width: 100%;
+        font-size: 17px;
+        padding: 14px 16px;
+    }
+
+    footer h3 {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+    #modal-sucesso p {
+    white-space: pre-line;
+
 
 }
 

@@ -8,6 +8,23 @@
 
 body{
     width: 100%;
+
+    /* NOVO: fonte e cor padrão  */
+    font-family: 'Inter', sans-serif;
+    color: #1c1826;
+    background-color: #faf8fc;
+    line-height: 1.6;
+}
+
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* fonts titulos  */
+/* NOVO: títulos usam a fonte Sora */
+h1, h2, h3, h4{
+    font-family: 'Sora', sans-serif;
 }
 
 /* cores e tamanho do header */
@@ -23,6 +40,8 @@ header{
     padding: 20px;
 
     position: fixed;
+    top: 0;       /*prende o header no topo */
+    left: 0;
     z-index: 1000;
 }
 
@@ -44,7 +63,7 @@ nav a{
 /* estilo somente na cor da caixa de contatos do header */
 
 .contat{
-    background-color: red;
+    background-color: #d7263d;
 
     border: none;
     padding: 4px;
@@ -61,7 +80,7 @@ nav a:hover{
 
 .contat:hover{
    color: #f3efe9;
-   background-color: #b81d30	
+   background-color: #b81d30;	
 
 }
 
@@ -73,8 +92,9 @@ nav a:hover{
 
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
-    padding: 180px;
+    padding: 160px 8% 100px;
     font-size: 25px;
 
     background-color: #211a2c;
@@ -83,15 +103,18 @@ nav a:hover{
 
 /* config do espaçamento das letras no titulos e paragrafo principal */
 .inicio h1{
-    line-height: 45px;
+    font-size: clamp(32px, 4vw, 50px);
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
 .inicio p{
     line-height: 35px;
+    max-width: 640px; /*no lugar dos <br>, a largura controla as quebras de linha*/
 }
 
-/* destaque no nome no iniico  */
 
+/* destaque no nome no iniico  */
 .inicio span{
     color: #d7263d;
 }
@@ -111,6 +134,16 @@ nav a:hover{
     padding: 18px;
     border-radius: 8px;
     font-size: 16px;
+
+    /* os botões agora são links (<a>) */
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.bt-1:hover{
+    background-color: #b81d30;
 }
 
 .bt-2{
@@ -121,6 +154,15 @@ nav a:hover{
     padding: 18px;
     border-radius: 8px;
     font-size: 16px;
+
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.bt-2:hover{
+    background-color: rgba(243, 239, 233, 0.1);
 }
 
 /* config de imagem */
@@ -130,14 +172,15 @@ nav a:hover{
     height: 400px;      
     object-fit: cover;  /*  não distorcer a foto */
     border-radius: 50%;
-    margin-left: -10%;
-    margin-top: -10%;
 }
+
+.inicio{ gap: 40px; }
+.inicio-imagem{ flex-shrink: 0; }
 
 /* estilo dos textos da 2 sessão e tamanhos */
 
 /* caixa pai */
-.sobre{
+#sobre{
     display: grid;
     grid-template-columns: 1fr;
 
@@ -146,42 +189,46 @@ nav a:hover{
     text-align: center;
 
     margin: 5%;
+    padding-top: 40px;
 }
 
 /* titulo menor */
-.sobre h3{
+#sobre h3{
     color: #6c2bd9;
     font-size: 14px;
 
     padding: 1%;
+    letter-spacing: 0.1em; /* serve para dar espaço entre letras  */
 }
 
 /* titulo maior */
-.sobre h2{
+#sobre h2{
     color: #1c1826;
     font-size: 40px;
 
-    line-height: 38px;
+    line-height: 1.5;
     padding: 1%;
 }
 
 /* palavra desque no titulo maior */
-.sobre span{
+#sobre span{
     color: #d7263d;
 }
 
 /* estilo, tamanho e cor do paragrafo */
 
-.sobre p{
+#sobre p{
     color: #312e36;
     font-size: 18px ;
+    max-width: 760px;        /*no lugar dos <br> */
+    margin: 10px auto 0;
 }
 
 
 /* 3 sessão  */
 
 /* caixa pai conf*/
-.habili{
+#habili{
     display: grid;
     grid-template-columns: 1fr;
 
@@ -191,23 +238,24 @@ nav a:hover{
 }
 
 /* titulo maior */
-.habili h3{
+#habili h3{
     color: #6c2bd9;
     font-size: 14px;
+    letter-spacing: 0.1em;
 
     padding: 1%;
     margin-top: 3%;
 }
 
 /* conf titulo maior */
-.habili h2{
+#habili h2{
     color: #1c1826;
     font-size: 40px;
 }
 
 /* estilo da palavra personalizada */
 
-.habili span{
+#habili span{
     color: #d7263d;
 }
 
@@ -217,10 +265,10 @@ nav a:hover{
     flex-direction: row;
 
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* as duas colunas começam alinhadas no topo */
 
     padding: 10px;
-    gap:25%;
+    gap:15%;
     margin-bottom: 40px;
 }
 
@@ -268,12 +316,19 @@ nav a:hover{
 /* paragrafo */
 .Skills-soft p{
     color: #312e36;
-    line-height: 30px;
+    line-height: 25px;
 
     font-size: 20px;
 }
 
+
+/* CARROSELLLLLLLLLL */
 /* config de  sessão tecnologias */
+
+#tecnologias{
+    background-color: #f1eaf9;
+    padding: 70px 0 70px;
+}
 
 /* Centraliza o título "Tecnologias em desenvolvimento" */
 .tecnologs {
@@ -281,7 +336,19 @@ nav a:hover{
     grid-template-columns: 1fr;
     text-align: center;
     padding: 1%;
-    margin-top: 3%;
+}
+
+.tecnologs h3{
+    color: #6c2bd9;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    padding: 1%;
+}
+
+.tecnologs h2{
+    color: #1c1826;  
+    font-size: 40px;
+    line-height: 1.15;
 }
 
 .tecnologs span {
@@ -295,34 +362,25 @@ nav a:hover{
     
 
     align-items: center;
-    max-width: 760px;     /*  máximo que pode chegar  */
+    max-width: 640PX;     /*  máximo que pode chegar  */
     width: calc(100% - 48px);
-    margin: 24px auto 56px;
+    margin: 40px auto 56px;
     padding: 0 52px ;
+    cursor: pointer;
 }
 
 
 /* Trilho do carrossel recebe os cards */
 
-.tecnologias{
+.tecnologias {
     display: flex;
-    flex-direction: row;
-
-    align-items: center;
-    justify-content: flex-start;/* serve para que todos os cards fiquem colados no inicio do lado esquerdo */
-
-    gap: 24px;
     width: 100%;
-    padding: 28px 20px;
-    background-color: #211a2c;
-    border-radius: 12px;
-
-    /* Permite deslizar e encaixar os cards */
-
-    overflow-x: auto;  /* controla oq acontece quando os conteudos internos utrapassam a caixa */
-    scroll-behavior: smooth; /* serve para que a rolagem (esquerda pra direita) acontece de forma suave  aanima, para não acontecer só um corte seco sem vidq*/
-    scroll-snap-type: x mandatory; /* serve como imã para quando o usuria soltar não fique cortando a imagem ali*/
-    scrollbar-width: none; /* escode a baixa de rolagem que fica em baixo da caixa */
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border: 1px solid #d9c6f5;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(18, 15, 26, 0.08);
 }   
 
 .tecnologias::-webkit-scrollbar{
@@ -332,35 +390,35 @@ nav a:hover{
 /* config dos cards dentro do carrosel */
 
 .tecnogia{
-    flex:  0 0 150px; /* não encolhe ou estica além dos 180px */
-    scroll-snap-align: center;
+    flex: 0 0 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap:12px;
-    transition:  transform 0.25s ease;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 24px;
 }
 
-/* config efeito  */
-.tecnogia:hover{
-    transform: translateY(-6px);
-}
+
 
 /* congi imagens dos cards */
 .tecnogia img{
-    width: 90px;
-    height: 90px;
+    width: 130px;
+    height: 130px;
     object-fit: contain;
-    border-radius: 8px;
-    cursor: pointer;
+    border-radius: 24px;
+    padding: 18px;
+    background-color: #f1eaf9;
 }
 
 /* conf da conft do paragrafo */
 .tecnogia p {
-    color: #f3efe9;
-    font-size: 20px;
-    font-weight: bold;
+    color: #1c1826;        
+    font-family: 'Sora', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 /* config Botões de anterior e próximo dos cards */
@@ -369,8 +427,8 @@ nav a:hover{
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border: none;
     border-radius: 50%;
     background-color: #d7263d;
@@ -379,6 +437,7 @@ nav a:hover{
     line-height: 1;
     cursor: pointer;
     z-index: 5;
+    box-shadow: 0 6px 14px rgba(215, 38, 61, 0.35);
     
 
     display: flex;             /* centraliza o símbolo < ou > dentro do círculo */
@@ -390,16 +449,164 @@ nav a:hover{
 /* efeito do botão */
 .carrossel-btn:hover {
     background-color: #b81d30;
+        transform: translateY(-50%) scale(1.08);
 }
 
 /* conf fo botão de passar para o anterior */
-.carrossel-btn.prev {
-    left: 4px;
-}
+.carrossel-btn.prev { left: 4px; }
 
 /* conf fo botão de passar para o para o próximo */
-.carrossel-btn.next {
-    right: 4px;
+.carrossel-btn.next { right: 4px; }
+
+/* trajetoria sessão */
+
+/* titulo principal */
+#trajetoria {
+    color: #6c2bd9;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    padding: 1%;
+}
+
+/* subtitulo */
+#trajetoria h2{
+    color: #1c1826;  
+    font-size: 40px;
+    line-height: 1.15;
+
+    margin-bottom: 50px ;
+}
+
+/* palavra destaque */
+
+#trajetoria span{
+    color: #d7263d;
+}
+
+/* caixa pai */
+#trajetoria{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    background-color: #cfbee7;
+
+    padding: 40px;
+
+}
+
+.Certificacao{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    gap: 26px;
+
+}
+
+.Certificacao h3{
+    color: #1c1826;
+    letter-spacing: 0.1em;
+    
+}
+
+.Certificacao h4{
+    padding-bottom: 6px;
+}
+
+.Certificacao p{
+    color: #312e36;
+    line-height: 20px;
+    font-weight: 700px;
+}
+
+.formacao{
+    padding-bottom: 30px;
+    border: 1px solid #1c1826 ;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow:  20px rgba(0, 0, 0, 0.1);
+}
+
+.formacao2{
+    padding-bottom: 30px;
+    border: 1px solid #1c1826 ;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow:  20px rgba(0, 0, 0, 0.1);
+}
+
+/* titulos projetos */
+
+
+/* caixa pai dos titulos */
+#projetos{
+    background-color: #f1eaf9;
+    padding: 70px 0 70px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+
+/* titulos principal roxo */
+#projetos h3{
+    color: #6c2bd9;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    padding: 1%;
+}
+
+/* titulo secundario */
+#projetos h2{
+    color: #1c1826;  
+    font-size: 40px;
+
+}
+
+/* palavra de destaque */
+#projetos span{
+    color: #d7263d;
+}
+
+#projetos p{
+    font-size:18px;
+}
+
+/* separação dos proejtos */
+
+/* caixa pai que segura os 3 projetos */
+.caixas{
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    text-align: center;
+
+    gap: 60px;
+    padding-bottom: 20px;
+}
+
+/* caixas individuais de cada proejto */
+
+.caixa{
+    width: 60%;
+
+
+    border: 20px;
+
+    max-width: 20%;
+}
+
+.caixa img{
+    object-fit: cover;
+    width: 100%;
+    height: 200px;
 }
 
 
@@ -422,101 +629,85 @@ nav a:hover{
 
 
 
-/*media query para tablets para a tela se comportar sobre tablets*/
+
+/* tablets */
 @media (max-width: 800px){
-    /* somente o titulo */
+    html{ scroll-padding-top: 120px; }
+
     header{
-        display: grid;
-        grid-template-columns: 1fr ;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 18px;
+        margin-right: 0;
+    }
+
+    .inicio{
+        flex-direction: column-reverse;
+        padding: 150px 20px 50px;
+        gap: 30px;
+    }
+
+    .bts{
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .inicio-imagem{
+        display: flex;
+        justify-content: center;
+    }
+
+    .inicio-imagem img{
+        width: 220px;
+        height: 220px;
+        margin: 0;
+    }
+
+    .sobre h2, .habili h2, .tecnologs h2{
+        font-size: 32px;
+    }
+
+    .caixa-princi{
+        flex-direction: column;
+        align-items: center;
         gap: 10px;
-        padding: 8px;
-        text-align: center;
-    }
-
-    /* somente os links */
-    nav{
-        display: grid;
-        grid-template-columns: 1fr;
-        flex-wrap: wrap;
-    }
-
-    .contat{
-        display: grid;
-        grid-template-columns: 1fr ;
-        justify-content: center;
-        padding: 4px;
-    }
-
-    /* config caixa pai */
-    .inicio{
-        flex-direction: column-reverse;
-        padding: 40px 20px;
-        gap:30px;
-    }
-
-    /* botoes */
-    .bts{
-        flex-direction: column;
-        justify-content: center;
-    }
-
-        /*config da imagem  */
-
-    .inicio-imagem img{
-        width: 220px;
-        height: 220px;
-        margin: 18%;
     }
 }
 
-
-/*media query para se comportar em telas de celular */
+/* celulares */
 @media (max-width: 500px){
-    /* somente o titulo */
+    html{ scroll-padding-top: 110px; }
+
     header{
-        display: grid;
-        grid-template-columns: 1fr ;
-        gap: 5px;
-        padding: 4px;
-        text-align: center;
+        gap: 4px;
+        padding: 8px;
     }
 
-    /* somente os links */
     nav{
-        display: grid;
-        grid-template-columns: 1fr;
-        flex-wrap: wrap;
+        gap: 6px 14px;
     }
 
-    .contat{
-        display: grid;
-        grid-template-columns: 1fr ;
-        justify-content: center;
-        padding: 4px;
-    }
-
-    /* config caixa pai */
     .inicio{
-        flex-direction: column-reverse;
-        padding: 20px 10px;
-        gap:15px;
+        padding: 140px 16px 40px;
+        gap: 20px;
+        font-size: 17px;
     }
 
-    /* botoes */
-    .bts{
-        flex-direction: column;
-        justify-content: center;
+    .inicio p{
+        line-height: 28px;
     }
 
-        /*config da imagem  */
-
-    .inicio-imagem img{
-        width: 220px;
-        height: 220px;
-        margin: 22%;
+    .sobre h2, .habili h2, .tecnologs h2{
+        font-size: 26px;
     }
 }
-
 
 
 

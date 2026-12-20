@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BEM-VINDO AO MEU PORTIFÓLIO </title>
 
-    <link rel="stylesheet" href="./syle.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
     <header>
-        <h3>PORTIFOLIO</h3>
+        <h3>PORTIFÓLIO</h3>
         <nav>
-            <a href="">Sobre</a>
-            <a href="">Habilidades</a>
-            <a href="">Trajetória</a>
-            <a href="">Projetos</a>
-            <a href="" class="contat">Contato</a>
+            <a href="sobre">Sobre</a>
+            <a href="Habilidades">Habilidades</a>
+            <a href="trajetoria">Trajetória</a>
+            <a href="projetos">Projetos</a>
+            <a href="contato" class="contat">Contato</a>
         </nav>
     </header>
 
@@ -30,15 +30,15 @@
             <div class="inicio">
 
                 <div class="texto-inicio">
-                    <h1>Olá, eu sou<br> <span>Mayara Costa</span><br>Desenvolvedora Front-End</h1><br>
+                    <h1>Olá, eu sou<span> Mayara Costa</span> Desenvolvedora Front-End</h1><br>
 
-                    <p>Venho da área de suporte em T.I. e atendimento digital — hoje aplico<br> essa vivência com
-                        pessoas e processos para construir interfaces<br> claras, responsivas e bem cuidadas nos
+                    <p>Venho da área de suporte em T.I. e atendimento digital — hoje aplico essa vivência com
+                        pessoas e processos para construir interfaces claras, responsivas e bem cuidadas nos
                         detalhes.</p>
 
                     <div class="bts">
-                        <button class="bt-1">Ver projetos</button>
-                        <button class="bt-2">Falar Comigo</button>
+                        <a href="#projetos" class="bt-1">Ver projetos</a>
+                        <a href="#contato" class="bt-2">Falar Comigo</a>
                     </div>
                 </div>
 
@@ -52,13 +52,13 @@
         <!--                                   SECTION           SOBRE MIM                                                 -->
         <section>
 
-            <div class="sobre">
+            <div id="sobre">
                 <h3>SOBRE MIM</h3>
 
                 <h2>Do atendimento ao público<br> para o <span class="color">front-end</span></h2>
-                <p>Comecei minha carreira em atendimento digital, onde desenvolvi escuta ativa, resolução<br>
-                    de problemas e paciência com detalhes — habilidades que hoje uso para pensar em experiências<br>
-                    de usuário melhores. Sou formada em Suporte em T.I. e atualmente estudo<br> desenvolvimento web,
+                <p>Comecei minha carreira em atendimento digital, onde desenvolvi escuta ativa, resolução
+                    de problemas e paciência com detalhes — habilidades que hoje uso para pensar em experiências
+                    de usuário melhores. Sou formada em Suporte em T.I. e atualmente estudo desenvolvimento web,
                     aprendendo HTML, CSS, CSS Grid e, em breve, JavaScript.</p>
             </div>
         </section>
@@ -66,7 +66,7 @@
         <!--           SECTION FALANDO SOBRE MINHAS HABILIDADES ; TECNOLOFGIAS -->
         <section>
 
-            <div class="habili">
+            <div id="habili">
                 <h3>HABILIDADES</h3>
                 <h2>O que eu sei <span>construir</span></h2>
             </div>
@@ -101,6 +101,7 @@
 
             <!-- Cabeçalho da seção com título e palavra em destaque -->
             <div class="tecnologs">
+                <h3>TECNOLOGIAS</h3>
                 <h2>Tecnologicas em <span>desenvolvimento</span></h2>
             </div>
 
@@ -108,64 +109,65 @@
             <div class="carrossel-tecnologias">
                 <button class="carrossel-btn prev" type="button" aria-label="slide anterior">&lt;</button>
 
-                        <!-- Trilho que recebe os cards e será movido via scroll/CSS/JS (caixa pai) -->
-                        <div class="tecnologias" id="carrossel-tech">
+                <!-- Trilho que recebe os cards e será movido via scroll/CSS/JS (caixa pai) -->
+                <div class="tecnologias" id="carrossel-tech">
 
-                            <!-- Card 1: HTML5 -->
-                            <div class="tecnogia">
-                                <img src="./imagens/html5.png" alt="HTML5">
-                                <p>HTML5</p>
-                            </div>
 
-                            <!-- Card 2: CSS3 -->
-                            <div class="tecnogia">
-                                <img src="./imagens/css-3.png" alt="CSS3">
-                                <p>CSS3</p>
-                            </div>
+                    <!-- Card 1: HTML5 -->
+                    <div class="tecnogia">
+                        <img src="./imagens/html5.png" alt="HTML5">
+                        <p>HTML5</p>
+                    </div>
 
-                            <!-- Card 3: Git -->
-                            <div class="tecnogia">
-                                <img src="./imagens/commit-git (1).png" alt="GIT">
-                                <p>GIT</p>
-                            </div>
+                    <!-- Card 2: CSS3 -->
+                    <div class="tecnogia">
+                        <img src="./imagens/css-3.png" alt="CSS3">
+                        <p>CSS3</p>
+                    </div>
 
-                            <!-- Card 4: GitHub -->
-                            <div class="tecnogia">
-                                <img src="./imagens/github (1).png" alt="GITHUB">
-                                <p>GITHUB</p>
-                            </div>
+                    <!-- Card 3: Git -->
+                    <div class="tecnogia">
+                        <img src="./imagens/commit-git (1).png" alt="GIT">
+                        <p>GIT</p>
+                    </div>
 
-                            <!-- Card 5: JavaScript -->
-                            <div class="tecnogia">
-                                <img src="./imagens/js.png" alt="JAVASCRIPT">
-                                <p>JAVASCRIPT</p>
-                            </div>
-                        </div>
+                    <!-- Card 4: GitHub -->
+                    <div class="tecnogia">
+                        <img src="./imagens/github (1).png" alt="GITHUB">
+                        <p>GITHUB</p>
+                    </div>
 
-                        <!-- Botão para avançar/rolar para a direita -->
-                        <button class="carrossel-btn next" type="button" aria-label="Próximo slide">></button>
+                    <!-- Card 5: JavaScript -->
+                    <div class="tecnogia">
+                        <img src="./imagens/js.png" alt="JAVASCRIPT">
+                        <p>JAVASCRIPT</p>
+                    </div>
+                </div>
+
+                <!-- Botão para avançar/rolar para a direita -->
+                <button class="carrossel-btn next" type="button" aria-label="Próximo slide">&gt;</button>
             </div>
         </section>
 
 
         <!--  SECTION                          SOBRE MINHA JORNADA ATÉ O MOMENTO ATUAL -->
-        <section>
+        <section id="trajetoria">
             <h3>Trajetória</h3>
 
             <h2>Minha <span class="trajeto">caminhada</span> até aqui</h2>
 
             <div class="Certificacao">
-                <div class="1-formacao">
-                    <p>Concluído</p>
-                    <h4>Formação em Suporte em T.I.</h4>
+                <div class="formacao">
+                    <h4> ✔️ Concluído</h4>
+                    <h3>Formação em Suporte em T.I.</h3>
 
                     <p>Base técnica em hardware, software e resolução de problemas — o início da virada de chave para a
                         tecnologia.</p>
                 </div>
 
-                <div class="1-formacao">
-                    <p>Em andamento</p>
-                    <h4>Curso de Desenvolvimento Web</h4>
+                <div class="formacao2">
+                    <h4>Em andamento</h4>
+                    <h3>Curso de Desenvolvimento Web</h3>
 
                     <p>HTML e CSS (incluindo CSS Grid) concluídos; JavaScript é o próximo passo. Este portfólio nasce
                         junto com o aprendizado.</p>
@@ -175,8 +177,8 @@
 
 
         <!--  SECTION                          SOBRE MEUS PROJETOS -->
-        <section>
-            <p>Projetos</p>
+        <section id="projetos">
+            <h3>Projetos</h3>
 
             <h2>Prática em <span class="projet-perso">código</span></h2>
             <p>Projetos feitos para fixar o conteúdo do curso — essa lista cresce a cada módulo.</p>
@@ -190,7 +192,7 @@
 
                 <!-- CAIXA FILHA 1 -->
                 <div class="caixa">
-                    <img src="">
+                    <img src="./imagens/js.png">
 
                     <h3>Mini site — inspirado no Burger King</h3>
                     <p>Página de estilo construída com CSS Grid, usando cores e tipografia da marca como exercício de
@@ -201,7 +203,7 @@
 
                 <!-- CAIXA FILHA 2 -->
                 <div class="caixa">
-                    <img src="">
+                    <img src="./imagens/js.png">
 
                     <h3>Portfólio pessoal</h3>
                     <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria.
@@ -212,7 +214,7 @@
 
                 <!-- CAIXA FILHA 3 -->
                 <div class="caixa">
-                    <img src="">
+                    <img src="./imagens/js.png">
 
                     <h3>Próximo projeto</h3>
                     <p>Reservado para o próximo módulo do curso — provavelmente já com JavaScript.</p>
@@ -224,7 +226,7 @@
         </section>
 
         <!--                      SESSÃO PARA CONTATOS -->
-        <section>
+        <section id="contatos">
             <h3>Contato</h3>
             <h1>Vamos <span class="contatos-destaque">conversar</span>?</h1>
 
@@ -264,46 +266,52 @@
         const btnPrev = document.querySelector(".carrossel-btn.prev");
         const btnNext = document.querySelector(".carrossel-btn.next");
 
-        const passo = 174; // largura do card (150px) + espaço (24px)
-
-        // Guarda os cards originais e cria cópias para permitir o loop
         const cardsOriginais = [...trilho.children];
         const quantidade = cardsOriginais.length;
 
+        // Duplica os cards para permitir a passagem circular
         cardsOriginais.forEach((card) => {
             trilho.appendChild(card.cloneNode(true));
         });
 
         let indice = 0;
+        let animando = false;   // NOVO: impede clicar enquanto o carrossel anda
+
+        function larguraDoCard() {
+            return trilho.clientWidth;
+        }
 
         function mover(direcao) {
+            if (animando) return;    // NOVO
+            animando = true;         // NOVO
+
+            const largura = larguraDoCard();
+
+            if (direcao < 0 && indice === 0) {
+                indice = quantidade;
+                trilho.scrollLeft = indice * largura;
+            }
+
             indice += direcao;
 
             trilho.scrollTo({
-                left: indice * passo,
+                left: indice * largura,
                 behavior: "smooth"
             });
 
-            // Ao chegar na cópia do primeiro card, volta ao início sem animação
-            if (indice === quantidade) {
-                setTimeout(() => {
-                    trilho.scrollTo({ left: 0, behavior: "instant" });
+            // Espera a animação terminar (600 em vez de 400) e só então libera o clique
+            setTimeout(() => {
+                if (indice === quantidade) {
+                    trilho.scrollLeft = 0;
                     indice = 0;
-                }, 350);
-            }
-
-            // Ao voltar antes do primeiro card, salta para a última cópia
-            if (indice < 0) {
-                trilho.scrollTo({
-                    left: quantidade * passo,
-                    behavior: "instant"
-                });
-                indice = quantidade - 1;
-            }
+                }
+                animando = false;
+            }, 600);
         }
 
         btnNext.addEventListener("click", () => mover(1));
         btnPrev.addEventListener("click", () => mover(-1));
+
     </script>
 </body>
 

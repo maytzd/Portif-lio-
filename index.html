@@ -226,8 +226,7 @@
                     <div class="caixa-thumb thumb-4">DOCES FINOS G</div>
 
                     <h3>DOCES FIGOS G</h3>
-                    <p>O site que você está vendo agora — HTML e CSS puro, responsivo e com identidade visual própria.
-                    </p>
+                    <p>Site próprio para uma loja de confeitaria artesanal, feito pelo meu time GÊNESE.</p>
                     <p class="tecnolo-projetos">HTML CSS JAVASCRIPT</p>
                     <a href="https://github.com/Gustavo-Gomes-de-Oliveira-hub/TCC_Doces_Finos_G" target="_blank"  class="git-projetc">Ver no GitHub →</a>
                 </div>
@@ -241,7 +240,7 @@
                     <p>Reservado para os próximos projetos</p>
                     <p class="tecnolo-projetos">Em breve</p>
 
-                    <a href="./https://github.com/maytzd"  class="git-projetc">Ver no GitHub →</a>
+                    <a href=""  class="git-projetc">Ver no GitHub →</a>
                 </div>
             </div>
         </section>
@@ -265,7 +264,7 @@
 
 
         <!-- FORMS PARA COLOCAR OS DADOS -->
-            <form>
+            <form id="form-contato">
                 <label for="Nome">Nome</label>
                 <input type="text" placeholder="Digite seu nome completo" required>
 
@@ -276,6 +275,21 @@
                 <textarea rows="5" cols="30" placeholder="Conte um pouco da vaga ou projeto....." required></textarea>
                 <button type="submit" class="contatos"> Enviar Mensagem</button>
             </form>
+
+            <!-- Overlay de Carregamento -->
+            <div id="loading-overlay" class="overlay" hidden>
+                <div class="spinner"></div>
+                    <p>Enviando mensagem...</p>
+            </div>
+
+            <!-- Pop-up (Modal) de Sucesso -->
+            <div id="modal-sucesso" class="overlay" hidden>
+                <div class="modal-card">
+                    <h3>Mensagem enviada!</h3>
+                    <p>Obrigada pelo contato! Logo vou retornar para conversarmos melhor e entender mais sobre o seu projeto ou oportunidade.</p>
+                    <button type="button" id="fechar-modal">Fechar</button>
+                </div>
+            </div>
 
         </section>
     </main>
@@ -337,6 +351,34 @@
         btnNext.addEventListener("click", () => mover(1));
         btnPrev.addEventListener("click", () => mover(-1));
 
+
+        // CONF SOBRE O OVERLAY DE CARREGAMENTO E O POP-UP
+        const form = document.getElementById("form-contato");
+        const loadingOverlay = document.getElementById("loading-overlay");
+        const modalSucesso = document.getElementById("modal-sucesso");
+        const btnFecharModal = document.getElementById("fechar-modal");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault(); // Evita recarregar a página
+
+            loadingOverlay.hidden = false;
+
+            try {
+                // Simulação de envio (substitua pelo fetch real quando conectar um serviço)
+                await new Promise((resolve) => setTimeout(resolve, 1500));
+
+                form.reset();
+                modalSucesso.hidden = false;
+            } catch (erro) {
+                alert("Não foi possível enviar sua mensagem. Tente novamente.");
+            } finally {
+                loadingOverlay.hidden = true;
+            }
+        });
+
+        btnFecharModal.addEventListener("click", () => {
+            modalSucesso.hidden = true;
+        });
 
     </script>
 </body>

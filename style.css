@@ -933,4 +933,56 @@ footer{
 
 
 
+/* CONFIG DO OVERLAY DE CARREGAMENTO QUANDO A MENSAGEM FOR ENVIADA */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 15, 26, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 2000;
+    color: #f3efe9;
+}
+
+.overlay[hidden] {
+    display: none;
+}
+
+.spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #d7263d;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.modal-card {
+    background: #ffffff;
+    color: #1c1826;
+    padding: 32px 28px;
+    border-radius: 16px;
+    max-width: 400px;
+    width: calc(100% - 32px);
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-card h3 {
+    color: #6c2bd9;
+    margin-bottom: 10px;
+}
+
+.modal-card button {
+    width: auto;
+    cursor: pointer;
+}
 

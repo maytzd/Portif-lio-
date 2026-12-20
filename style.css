@@ -14,6 +14,8 @@ body{
     color: #1c1826;
     background-color: #faf8fc;
     line-height: 1.6;
+
+    text-decoration: none;
 }
 
 html{
@@ -218,6 +220,16 @@ nav a:hover{
     font-size: 18px ;
     max-width: 760px;        /*no lugar dos <br> */
     margin: 10px auto 0;
+
+}
+
+.caixa-princi p{
+    border: 1px solid #1c1826 ;
+    margin: 10px;
+    border-radius: 8px;
+    padding: 5px 2px 5px;
+    box-shadow:  20px rgba(0, 0, 0, 0.1);
+
 }
 
 
@@ -274,6 +286,7 @@ nav a:hover{
 .Skills{
     margin: 2%;
     text-align: center;
+
 }
 
 /* titulo principal */
@@ -315,6 +328,25 @@ nav a:hover{
     line-height: 25px;
 
     font-size: 20px;
+}
+
+#colorshabi p {
+    background: linear-gradient(135deg, #d7263d, #f2b705); 
+    color: #FFFFFF;
+
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+#colorshabi p:hover{
+        transform: translateY(-3px);
 }
 
 /* CARROSELLLLLLLLLL */
@@ -529,8 +561,8 @@ nav a:hover{
 /* SESSÃO PROJETOSSSSSSSSSSSSSSSSSSSSSSSSSSS */
 /* caixa pai dos titulos */
 #projetos{
-        background-color: #FFFFFF;
-    padding: 70px 0 70px;
+    background-color: #FFFFFF;
+    padding: 70px 0 20px;
 
     display: flex;
     flex-direction: column;
@@ -670,7 +702,7 @@ nav a:hover{
 /* caixa pai dos titulos */
 #contatos{
     background-color: #f1eaf9;
-    padding: 100px 100px 100px;
+    padding: 50px 100px 100px;
 
     display: flex;
     flex-direction: row;
@@ -727,6 +759,18 @@ nav a:hover{
     text-align: center;
     align-items: center;
     gap: 22px;
+
+}
+
+a {
+    text-decoration: none;
+    color: #1c1826;
+}
+
+a:hover{
+    text-decoration-color: #d7263d;  /* colocar a cor na linha */
+    color: #d7263d;
+    transform: translateY(-3px);
 }
 
 .redes h2{
